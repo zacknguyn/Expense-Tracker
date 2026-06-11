@@ -6,7 +6,7 @@ metadata:
   labels:
     app: expense-tracker-backend
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: expense-tracker-backend
@@ -44,4 +44,5 @@ spec:
     - name: http
       port: 8081
       targetPort: 8081
+  sessionAffinity: ClientIP
 
