@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: expense-tracker-backend
+  namespace: expense-tracker
+  labels:
+    app: expense-tracker-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: expense-tracker-backend
+  template:
+    metadata:
+      labels:
+        app: expense-tracker-backend
+    spec:
+      containers:
+        - name: backend
+          image: expense-tracker-backend:1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8081
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: expense-tracker-backend
+  namespace: expense-tracker
+  labels:
+    app: expense-tracker-backend
+spec:
+  selector:
+    app: expense-tracker-backend
+  ports:
+    - name: http
+      port: 8081
+      targetPort: 8081
+

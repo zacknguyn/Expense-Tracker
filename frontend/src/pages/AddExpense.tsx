@@ -54,7 +54,7 @@ export function AddExpense() {
   const { categories } = useCategories();
   const { add } = useTransactions();
   const [form, setForm] = useState<FormState>(loadDraft);
-  const [saving, setSaving] = useState(false);
+  const [saving] = useState(false);
 
   function update<K extends keyof FormState>(k: K, v: FormState[K]) {
     setForm(p => {

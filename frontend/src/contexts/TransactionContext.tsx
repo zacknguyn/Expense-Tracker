@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { Transaction } from '../types';
 
-const API = 'http://localhost:8081/api';
+const API = '/api';
 
 interface Ctx {
   transactions: Transaction[];

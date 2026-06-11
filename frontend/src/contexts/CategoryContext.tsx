@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { Category } from '../types';
 
-const API = 'http://localhost:8081/api';
+const API = '/api';
 
 const seed: Category[] = [
   { id: 'cat-1', name: 'Food', color: '#ff8a00' },
@@ -23,13 +23,11 @@ const CatCtx = createContext<Ctx | null>(null);
 
 export function CategoryProvider({ children }: { children: ReactNode }) {
   const [cats, setCats] = useState<Category[]>(seed);
-  const [loaded, setLoaded] = useState(false);
-
   useEffect(() => {
     fetch(`${API}/categories`)
       .then(res => res.json())
-      .then(data => { setCats(data); setLoaded(true); })
-      .catch(() => setLoaded(true));
+      .then(data => setCats(data))
+      .catch(() => {});
   }, []);
 
   function add(name: string, color: string) {
